@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>requestAnimationFrame Example</title>
+    <style>
+        body {
+            background-color: #f3f4f6;
+            overflow-x: hidden; /* hide scroll bar when box moves */
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        /* Styling the box */
+        #box {
+            width: 100px;
+            height: 100px;
+            background-color: #007BFF;
+            position: absolute;
+            left: 0;
+            top: 150px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #333;
+        }
+    </style>
+    </head>
+        <body>
+
+        <h2> Smooth Animation with requestAnimationFrame()</h2>
+        <div id="box"></div>
+
+        <script>
+        const box = document.getElementById("box");
+        let position = 0;  // Starting position
+
+        // Function that moves the box
+        function moveBox() {
+            position += 2; 
+            box.style.left = position + "px"; 
+
+            if (position > window.innerWidth) {
+            position = -100;
+            }
+
+            requestAnimationFrame(moveBox);
+        }
+
+        requestAnimationFrame(moveBox);
+        </script>
+    </body>
+</html>
